@@ -107,6 +107,10 @@ public class Tarefa {
         return custoEstimado.compareTo(limite) > 0;
     }
 
+    public String obterDescricao() {
+        return descricao;
+    }
+
     public String obterSituacao() {
         if (concluida) {
             return "CONCLUÍDA";
