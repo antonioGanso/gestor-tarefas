@@ -3,7 +3,8 @@ package br.com.curso.tarefas.dominio;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public class Tarefa {
+public abstract class Tarefa {
+
     private String codigo;
     private String titulo;
     private String descricao;
@@ -44,12 +45,20 @@ public class Tarefa {
         return titulo;
     }
 
+    public String obterDescricao() {
+        return descricao;
+    }
+
     public int obterEstimativaHoras() {
         return estimativaHoras;
     }
 
     public int obterHorasRealizadas() {
         return horasRealizadas;
+    }
+
+    public String obterNomeResponsavel() {
+        return responsavel.obterNome();
     }
 
     public boolean estaEmAndamento() {
@@ -60,9 +69,8 @@ public class Tarefa {
         return concluida;
     }
 
-    public String obterNomeResponsavel() {
-        return responsavel.obterNome();
-
+    public boolean estaPendente() {
+        return !emAndamento && !concluida;
     }
 
     public boolean iniciar() {
@@ -103,12 +111,12 @@ public class Tarefa {
         return codigo.equals(codigoInformado);
     }
 
-    public boolean possuiCustoAcimaDe(BigDecimal limite) {
-        return custoEstimado.compareTo(limite) > 0;
+    public boolean possuiResponsavel(String matricula) {
+        return responsavel.obterMatricula().equals(matricula);
     }
 
-    public String obterDescricao() {
-        return descricao;
+    public boolean possuiCustoAcimaDe(BigDecimal limite) {
+        return custoEstimado.compareTo(limite) > 0;
     }
 
     public String obterSituacao() {
@@ -119,10 +127,8 @@ public class Tarefa {
         } else {
             return "PENDENTE";
         }
-
     }
 
-    @Override
     public abstract int calcularPrioridade();
 
     public abstract String obterTipo();
