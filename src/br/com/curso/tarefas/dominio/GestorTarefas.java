@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GestorTarefas {
-   private List<Tarefa> tarefas = new ArrayList<>();
+    private List<Tarefa> tarefas = new ArrayList<>();
 
     public void adicionarTarefa(Tarefa tarefa) {
         tarefas.add(tarefa);
@@ -32,8 +32,7 @@ public class GestorTarefas {
         Tarefa maiorPrioridade = tarefas.get(0);
 
         for (Tarefa tarefa : tarefas) {
-            if (tarefa.calcularPrioridade()
-                    > maiorPrioridade.calcularPrioridade()) {
+            if (tarefa.calcularPrioridade() > maiorPrioridade.calcularPrioridade()) {
                 maiorPrioridade = tarefa;
             }
         }
@@ -60,7 +59,19 @@ public class GestorTarefas {
 
         return quantidade;
     }
-        
+
+    public int contarConcluidas() {
+        int quantidade = 0;
+
+        for (Tarefa tarefa : tarefas) {
+            if (tarefa.estaConcluida()) {
+                quantidade++;
+            }
+        }
+
+        return quantidade;
+    }
+
     public void exibirTarefasDoResponsavel(String matricula) {
         for (Tarefa tarefa : tarefas) {
             if (tarefa.possuiResponsavel(matricula)) {
@@ -73,15 +84,14 @@ public class GestorTarefas {
         for (Tarefa tarefa : tarefas) {
             System.out.println(
                     tarefa.obterCodigo()
-                    + " - "
-                    + tarefa.obterTitulo()
-                    + " - tipo: "
-                    + tarefa.obterTipo()
-                    + " - prioridade: "
-                    + tarefa.calcularPrioridade()
-                    + " - situação: "
-                    + tarefa.obterSituacao()
-            );
+                            + " - "
+                            + tarefa.obterTitulo()
+                            + " - tipo: "
+                            + tarefa.obterTipo()
+                            + " - prioridade: "
+                            + tarefa.calcularPrioridade()
+                            + " - situação: "
+                            + tarefa.obterSituacao());
         }
     }
 }
