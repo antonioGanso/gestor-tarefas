@@ -3,8 +3,8 @@ package br.com.curso.tarefas.dominio;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+public class TarefaComum extends Tarefa {
 
-public class TarefaComum {
     public void cadastrarTarefaComum(
             String codigo,
             String titulo,
@@ -14,7 +14,7 @@ public class TarefaComum {
             BigDecimal custoEstimado,
             Responsavel responsavel) {
 
-        cadastrarTarefa(
+        cadastrar(
                 codigo,
                 titulo,
                 descricao,
@@ -35,4 +35,3 @@ public class TarefaComum {
         return "COMUM";
     }
 }
-

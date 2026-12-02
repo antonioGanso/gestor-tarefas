@@ -1,5 +1,5 @@
 package br.com.curso.tarefas.dominio;
 
-public class Priorizavel {
-     int calcularPrioridade();   
+public interface Priorizavel {
+    int calcularPrioridade();
 }

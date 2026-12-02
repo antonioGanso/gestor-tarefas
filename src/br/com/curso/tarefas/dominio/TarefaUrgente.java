@@ -1,7 +1,5 @@
 package br.com.curso.tarefas.dominio;
-
-public class TarefaUrgente {
- import java.math.BigDecimal;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class TarefaUrgente extends Tarefa {
@@ -18,7 +16,7 @@ public class TarefaUrgente extends Tarefa {
             Responsavel responsavel,
             String motivoUrgencia) {
 
-        cadastrarTarefa(
+        cadastrar(
                 codigo,
                 titulo,
                 descricao,
@@ -44,4 +42,4 @@ public class TarefaUrgente extends Tarefa {
     public String obterMotivoUrgencia() {
         return motivoUrgencia;
     }
-}   
+}
