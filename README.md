@@ -1,6 +1,7 @@
 # Gestor de Tarefas
 
-Descrição: Gestor de tarefas urgentes e comuns, desenvolvido em Java.
+Descrição: Gestor para acompanhar tarefas e responsáveis de uma equipe.
+>>>>>>> feature/descricao-alternativa
 
 ## Como executar
 
