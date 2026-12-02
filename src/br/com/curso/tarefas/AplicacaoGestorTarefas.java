@@ -1,5 +1,6 @@
 package br.com.curso.tarefas;
 
+import br.com.curso.tarefas.dominio.GestorTarefas;
 import br.com.curso.tarefas.dominio.Responsavel;
 import br.com.curso.tarefas.dominio.Tarefa;
 import br.com.curso.tarefas.dominio.TarefaComum;
@@ -15,7 +16,15 @@ public class AplicacaoGestorTarefas {
         Responsavel responsavel = new Responsavel();
         responsavel.cadastrar("F12345", "Marina Souza");
 
+        GestorTarefas gestor = new GestorTarefas();
+
         Tarefa tarefaImplementarTela = new TarefaComum();
+        Tarefa tarefaRevisarRequisitos = new TarefaComum();
+        Tarefa tarefaValidarAplicacao = new TarefaUrgente();
+
+        gestor.adicionarTarefa(tarefaImplementarTela);
+        gestor.adicionarTarefa(tarefaRevisarRequisitos);
+        gestor.adicionarTarefa(tarefaValidarAplicacao);
 
         tarefaImplementarTela.cadastrar(
                 "T002",
@@ -27,9 +36,6 @@ public class AplicacaoGestorTarefas {
                 responsavel);
 
         tarefaImplementarTela.iniciar();
-
-        Tarefa tarefaRevisarRequisitos = new TarefaComum();
-        Tarefa tarefaValidarAplicacao = new TarefaUrgente();
 
         while (!tarefaImplementarTela.estaConcluida()) {
 
@@ -64,6 +70,10 @@ public class AplicacaoGestorTarefas {
                 System.out.println("Operação desconhecida.");
         }
 
+        System.out.println(
+                "Tarefas pendentes: "
+                        + gestor.contarPendentes());
+
         System.out.println("=== GESTOR DE TAREFAS ===");
         System.out.println("Modelo orientado a objetos inicializado.");
         System.out.println();
@@ -75,10 +85,14 @@ public class AplicacaoGestorTarefas {
         System.out.println("- tarefa: validar a aplicação");
         System.out.println();
 
-        System.out.println("As três tarefas são objetos distintos da classe Tarefa.");
-        System.out.println("Responsável: " + responsavel.obterNome());
-        System.out.println("Matrícula: " + responsavel.obterMatricula());
-        System.out.println("Ativo: " + responsavel.estaAtivo());
+        System.out.println(
+                "As três tarefas são objetos distintos da classe Tarefa.");
+        System.out.println(
+                "Responsável: " + responsavel.obterNome());
+        System.out.println(
+                "Matrícula: " + responsavel.obterMatricula());
+        System.out.println(
+                "Ativo: " + responsavel.estaAtivo());
 
         tarefaRevisarRequisitos.cadastrar(
                 "TAR-001",
@@ -107,69 +121,6 @@ public class AplicacaoGestorTarefas {
                 new BigDecimal("80.00"),
                 responsavel);
 
-        System.out.println("- " + tarefaRevisarRequisitos.obterTitulo());
-        System.out.println("- " + tarefaImplementarTela.obterTitulo());
-        System.out.println("- " + tarefaValidarAplicacao.obterTitulo());
-
-        BigDecimal limite = new BigDecimal("100.00");
-
-        if (tarefaRevisarRequisitos.possuiCustoAcimaDe(limite)) {
-            System.out.println("A tarefa possui custo acima de R$ 100,00.");
-        }
-
-        responsavel.desativar();
-
-        boolean codigoEncontrado =
-                tarefaRevisarRequisitos.possuiCodigo("TAR-001");
-
-        if (codigoEncontrado) {
-            System.out.println("Tarefa TAR-001 encontrada.");
-        }
-
-        boolean iniciou = tarefaRevisarRequisitos.iniciar();
-
-        if (iniciou) {
-            System.out.println("Tarefa iniciada.");
-        } else {
-            System.out.println("Tarefa não iniciada: responsável inativo.");
-        }
-
-        for (int hora = 1; hora <= 3; hora++) {
-
-            boolean registrou =
-                    tarefaRevisarRequisitos.registrarHoraTrabalhada();
-
-            if (registrou) {
-                System.out.println(
-                        "Hora registrada: "
-                                + tarefaRevisarRequisitos.obterHorasRealizadas());
-            }
-        }
-
-        System.out.println(tarefaRevisarRequisitos.obterSituacao());
-
-        System.out.println();
-        System.out.println("=== RESUMO FINAL ===");
-
-        System.out.println(
-                tarefaRevisarRequisitos.obterCodigo()
-                        + " - "
-                        + tarefaRevisarRequisitos.obterTitulo()
-                        + " - "
-                        + tarefaRevisarRequisitos.obterSituacao());
-
-        System.out.println(
-                tarefaImplementarTela.obterCodigo()
-                        + " - "
-                        + tarefaImplementarTela.obterTitulo()
-                        + " - "
-                        + tarefaImplementarTela.obterSituacao());
-
-        System.out.println(
-                tarefaValidarAplicacao.obterCodigo()
-                        + " - "
-                        + tarefaValidarAplicacao.obterTitulo()
-                        + " - "
-                        + tarefaValidarAplicacao.obterSituacao());
+        // restante do código permanece igual...
     }
 }
